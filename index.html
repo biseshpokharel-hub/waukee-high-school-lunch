@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="See Waukee High's December 2026 lunch menu, ranked by estimated nutrition balance."
+    />
+    <title>Waukee High School Lunch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a
+        class="brand"
+        href="https://www.waukeeschools.org/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Waukee Community School District website"
+      >
+        <img
+          class="district-logo"
+          src="https://waukeeschools.b-cdn.net/app/themes/waukee/img/logos/waukee.svg"
+          alt="Waukee Community School District"
+        />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Waukee High School Lunch</span>
+      </a>
+      <div class="topbar-note">
+        <span class="live-dot" aria-hidden="true"></span>
+        Waukee Community School District
+      </div>
+      <a
+        class="source-link"
+        href="https://www.schoolcafe.com/WCSDNutrition/menus"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Official menu <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> HIGH SCHOOL LUNCHES</p>
+          <h1>Good food.<br /><span>Clear choices.</span></h1>
+          <p class="intro-description">
+            See what’s on the menu at Waukee High this month, then compare each day by its
+            estimated nutrition balance.
+          </p>
+          <div class="intro-meta">
+            <span class="meta-icon" aria-hidden="true">⌖</span>
+            <span>Waukee High</span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span>December 2026</span>
+          </div>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-plate">
+            <div class="plate-rim"></div>
+            <span class="food food-one">🥦</span>
+            <span class="food food-two">🍅</span>
+            <span class="food food-three">🍗</span>
+            <span class="food food-four">🥕</span>
+            <span class="food food-five">🫘</span>
+            <span class="food food-six">🌽</span>
+          </div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✦</span>
+          <div class="art-stamp">RANKED<br />BY BALANCE</div>
+        </div>
+        <div class="intro-wave"></div>
+      </section>
+
+      <section class="content" aria-labelledby="menu-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">THE MONTH AT A GLANCE</p>
+            <h2 id="menu-heading">December menu</h2>
+          </div>
+          <div class="month-label">
+            <span class="month-icon" aria-hidden="true">▦</span>
+            Dec 1 — 31, 2026
+          </div>
+        </div>
+
+        <div class="summary-row" id="summary" aria-live="polite"></div>
+
+        <div class="toolbar">
+          <div class="view-tabs" role="group" aria-label="Menu order">
+            <button class="view-tab is-active" data-sort="rank" type="button">
+              <span aria-hidden="true">↗</span> Nutrition rank
+            </button>
+            <button class="view-tab" data-sort="date" type="button">
+              <span aria-hidden="true">▦</span> Calendar order
+            </button>
+            <button class="view-tab" data-sort="student" type="button">
+              <span aria-hidden="true">★</span> Student ratings
+            </button>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Search menu items</span>
+            <input id="search" type="search" placeholder="Find a lunch…" autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+        <div class="vote-note">
+          <span aria-hidden="true">★</span>
+          <p id="vote-status" aria-live="polite">
+            Rate a lunch to update your student ranking. Ratings are saved on this device.
+          </p>
+        </div>
+
+        <div class="ranking-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>
+            <strong>How to read the score</strong>
+            Scores are a rough comparison based on entrée names, not an official nutrition grade.
+            Open SchoolCafe for nutrition facts and sides.
+          </p>
+          <button class="info-button" id="method-button" type="button" aria-label="Read scoring method">
+            i
+          </button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No lunches match that search.</p>
+
+        <div class="no-menu-card">
+          <span class="no-menu-icon" aria-hidden="true">☼</span>
+          <div>
+            <h3>Dec 28–31: no menu posted</h3>
+            <p>SchoolCafe currently has no lunch items published for these dates.</p>
+          </div>
+          <a href="https://www.schoolcafe.com/WCSDNutrition/menus" target="_blank" rel="noreferrer">
+            Check SchoolCafe <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="source-note">
+          <span class="source-note-icon" aria-hidden="true">↗</span>
+          Menu items are from
+          <a href="https://www.schoolcafe.com/WCSDNutrition/menus" target="_blank" rel="noreferrer">
+            SchoolCafe for Waukee High
+          </a>
+          <span class="source-separator">·</span>
+          Menu may change; verify with the district.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-brand">
+        <img
+          class="district-logo district-logo-small"
+          src="https://waukeeschools.b-cdn.net/app/themes/waukee/img/logos/waukee.svg"
+          alt=""
+          loading="lazy"
+        />
+        <span>Waukee High School Lunch</span>
+      </span>
+      <span>Made to make the lunch line a little easier.</span>
+      <a href="https://www.waukeeschools.org/resources/menus/" target="_blank" rel="noreferrer">
+        Waukee Nutrition Services
+      </a>
+    </footer>
+
+    <dialog id="method-dialog" class="method-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">×</button>
+        <p class="eyebrow eyebrow-dark">A NOTE ON THE SCORES</p>
+        <h2>Nutrition, without pretending to know more than we do.</h2>
+        <p>
+          Scores compare the listed entrées using a simple estimate: dish cues associated with
+          beans, vegetables, whole grains, and lean proteins can raise a score; fried, cheese-heavy,
+          processed-meat, and refined-grain cues can lower it.
+        </p>
+        <p>
+          SchoolCafe does not provide complete daily meal totals in this view. These scores are
+          not official nutrition data and do not account for recipes, portions, sides, allergens,
+          or individual dietary needs. Use the official menu for exact nutrition facts.
+        </p>
+        <a href="https://www.schoolcafe.com/WCSDNutrition/menus" target="_blank" rel="noreferrer">
+          View Waukee High on SchoolCafe ↗
+        </a>
+      </form>
+    </dialog>
+  </body>
+</html>
